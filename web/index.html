@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Ricochete</title>
+<meta name="description" content="Puxe, solte e ricocheteie. Um jogo de estilingue neon em WebAssembly.">
+<meta name="theme-color" content="#0b0d1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="c"></canvas>
+  <button id="pause" class="hidden" aria-label="Pausar">❚❚</button>
+  <div id="hint" class="hidden"></div>
+
+  <section id="menu" class="screen">
+    <h1>RICOCHETE</h1>
+    <p class="sub">puxe · solte · destrua em cadeia</p>
+    <p id="record" class="small"></p>
+    <button class="big" id="play">JOGAR</button>
+    <button id="openShop">Oficina · <span class="gems"></span> ◆</button>
+    <div class="row"><button class="tog" id="snd"></button><button class="tog" id="vib"></button></div>
+    <button class="link" id="how">Como jogar</button>
+  </section>
+
+  <section id="help" class="screen hidden">
+    <h2>Como jogar</h2>
+    <ul>
+      <li><b>Arraste para trás</b> e solte, como um estilingue. O tempo desacelera enquanto você mira.</li>
+      <li><b>Rápido</b>, você destrói. <b>Parado</b>, você é frágil.</li>
+      <li>Cada abate <b>recarrega o lançamento</b> e aumenta o combo.</li>
+      <li>Inimigos com <b>escudo</b>: acerte por trás ou depois de bater na parede.</li>
+      <li>Sobreviva às <b>15 ondas</b>.</li>
+    </ul>
+    <button class="big back">VOLTAR</button>
+  </section>
+
+  <section id="shop" class="screen hidden">
+    <h2>Oficina</h2>
+    <p class="small">Você tem <span class="gems"></span> ◆</p>
+    <div id="perma"></div>
+    <h3>Cores</h3>
+    <div id="skins"></div>
+    <button class="big back">VOLTAR</button>
+  </section>
+
+  <section id="choose" class="screen hidden">
+    <h2 id="chooseTitle"></h2>
+    <p class="small">Escolha um poder</p>
+    <div id="cards"></div>
+  </section>
+
+  <section id="paused" class="screen hidden">
+    <h2>Pausado</h2>
+    <p id="powers" class="small"></p>
+    <button class="big" id="resume">CONTINUAR</button>
+    <div class="row"><button class="tog" id="snd2"></button><button class="tog" id="vib2"></button></div>
+    <button class="link" id="quit">Sair para o menu</button>
+  </section>
+
+  <section id="end" class="screen hidden">
+    <h2 id="endTitle"></h2>
+    <p id="endStats"></p>
+    <button class="big" id="again">JOGAR DE NOVO</button>
+    <button id="endlessBtn" class="hidden">Continuar no modo infinito</button>
+    <button class="link" id="toMenu">Menu</button>
+  </section>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
